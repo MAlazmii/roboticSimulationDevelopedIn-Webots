@@ -64,7 +64,7 @@ public class MyLab5Controller {
     /////////////////////////////////////////////////////
     double s_y = target[1] - robot_pose.getY();
     double s_x = target[0] - robot_pose.getX();
-    double angle = Math.atan2(s_y, s_x) - robot_pose.getTheta();//Getting the heading to target
+    double angle = robot_pose.getDeltaTheta(Math.atan2(s_y, s_x));//Getting the heading to target
     
     ///////////////////////////////////////////////////
     // define schedule
@@ -115,7 +115,7 @@ public class MyLab5Controller {
       {
         double y = target[1] - robot_pose.getY();
         double x = target[0] - robot_pose.getX();
-        theta = Math.atan2(y, x) - robot_pose.getTheta();//Getting the heading difference with the target
+        theta = robot_pose.getDeltaTheta(Math.atan2(y, x));//Getting the heading difference with the target
         if (Math.abs(theta)>0.02)//IF the heading heading differentce and taget differntce is bigger then turning the robot
         {
           state = PioneerNav2.MoveState.ARC ;
@@ -141,7 +141,7 @@ public class MyLab5Controller {
          double  a_y = target[1] - robot_pose.getY();
          double a_x = target[0] - robot_pose.getX();
          double alpha  = Math.atan2(a_y, a_x) ;//Getting the current angle with the target   
-         if ( Math.abs(angle -alpha)<0.01)
+         if (Math.abs(Pose.normalizeAngle(alpha - angle))<0.01)
          {
                global_state = GlobalState.GO_TO_GOAL;///Switching the state to go to goal since the robot is ready to start doing wall following again
         }

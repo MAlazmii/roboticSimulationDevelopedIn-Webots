@@ -42,15 +42,7 @@ public class Pose {
   // Getters / Setters  
   // ==================================================================================
   public void setTheta(double theta) {
-    // Ensure that theta is in the range -\pi..\pi
-    if (theta>Math.PI) {
-      this.theta=theta-(2 * Math.PI);
-//      this.theta=(2 * Math.PI)-theta;    // THIS IS INCORRECT!  THANKS TO J.WOOD FOR SPOTTING THIS
-    } else if (theta < -Math.PI) {
-      this.theta = (2 * Math.PI)+theta;
-    } else {
-      this.theta = theta;
-    }
+    this.theta = normalizeAngle(theta);
   }
 
   public void setPosition(double xpos, double ypos, double theta) {
@@ -83,12 +75,18 @@ public class Pose {
   
   // Find the difference in radians between some heading and the current pose
   public double getDeltaTheta(double theta) {
-    double d = theta - this.theta;
-    if (d > Math.PI)
-      d = -(2*Math.PI) + d;
-    else if (d < -Math.PI)
-      d = (2*Math.PI) + d;
-    return d;
+    return normalizeAngle(theta - this.theta);
+  }
+
+  public static double normalizeAngle(double angle) {
+    if (!Double.isFinite(angle)) {
+      throw new IllegalArgumentException("Heading must be finite");
+    }
+    if (angle >= -Math.PI && angle <= Math.PI) {
+      return angle;
+    }
+    double normalized = Math.IEEEremainder(angle, 2.0 * Math.PI);
+    return normalized == -0.0 ? 0.0 : normalized;
   }
 
 }

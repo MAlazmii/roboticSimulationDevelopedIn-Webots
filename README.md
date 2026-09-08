@@ -41,6 +41,14 @@ webots-navigation/
 
 The world selects `MyLab5Controller` and enables Supervisor mode. Generated `.class` files are excluded; build from the Java sources with your installed Webots/JDK tools. Source and world contents are preserved by this layout change, and all README file links have been checked. Webots is not installed in the repair environment, so controller compilation and a fresh simulator run remain unverified. See the [Webots controller guide](https://cyberbotics.com/doc/guide/controller-programming) for the simulator's build/run workflow.
 
+The heading calculations can be checked without Webots:
+
+```sh
+tests/run_pose_tests.sh
+```
+
+This compiles `Pose` and its standalone regression test into a temporary directory. It checks multi-turn normalization, the `-pi`/`pi` boundary, shortest heading differences, constructors and setters, and rejection of non-finite headings. It does not compile or validate the Webots-dependent controller or run the simulator.
+
 ## Experiment with the route
 
 The controller defines a starting pose at `(-4.5, 3.0)` and a target at approximately `(2.75, -3.26)`. It stops within `0.05 m` of the target. Change the target in `MyLab5Controller.java`, or edit the obstacles in the world, to explore how the navigation states interact.
