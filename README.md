@@ -49,6 +49,12 @@ tests/run_pose_tests.sh
 
 This compiles `Pose` and its standalone regression test into a temporary directory. It checks multi-turn normalization, the `-pi`/`pi` boundary, shortest heading differences, constructors and setters, and rejection of non-finite headings. It does not compile or validate the Webots-dependent controller or run the simulator.
 
+## Reproducible route trials
+
+The [validation runner](validation/README.md) prepares three disposable layouts from the same source, moves a single cone between trials and cross-checks the trajectory against the controller’s result. A full run needs Webots R2022b, a Linux display and video tools. The runner records the route, time and final goal error. It withholds the completion rate if any trial is missing or invalid.
+
+The automated checks exercise layout generation, timing, scoring and video validation using test inputs. Simulation results remain pending.
+
 ## Experiment with the route
 
 The controller defines a starting pose at `(-4.5, 3.0)` and a target at approximately `(2.75, -3.26)`. It stops within `0.05 m` of the target. Change the target in `MyLab5Controller.java`, or edit the obstacles in the world, to explore how the navigation states interact.
